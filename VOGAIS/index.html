@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Contar Vogais</title>
+
+<style>
+    body { background-color: #f6e4fd; }
+    h2 { color: rgb(88, 51, 102); }
+</style>
+</head>
+<body>
+
+<h2>Contar Vogais</h2>
+
+<input type="text" id="texto" placeholder="Digite um texto">
+<br><br>
+
+<button onclick="contar()">Contar Vogais</button>
+
+<p id="resultado"></p>
+
+<script>
+function contar() {
+
+    let texto = document.getElementById("texto").value;
+
+    if (texto === "") {
+        alert("Digite um texto!");
+        return;
+    }
+
+    let vogais = "aeiouAEIOU";
+    let contador = 0;
+
+    for (let letra of texto) {
+        if (vogais.includes(letra)) {
+            contador++;
+        }
+    }
+
+    document.getElementById("resultado").innerText =
+        "Quantidade de vogais: " + contador;
+}
+</script>
+
+</body>
+</html>

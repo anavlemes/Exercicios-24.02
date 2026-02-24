@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Fatorial</title>
+<style>
+    body { background-color: #e4fafd; }
+    h2 { color: #356; }
+</style>
+</head>
+<body>
+
+<h2>Fatorial</h2>
+
+<input type="number" id="numero" placeholder="Digite um número">
+<br><br>
+
+<button onclick="calcularFatorial()">Calcular</button>
+
+<p id="resultado"></p>
+
+<script>
+function calcularFatorial() {
+
+    let valor = document.getElementById("numero").value;
+
+    if (valor === "") {
+        alert("Digite um número!");
+        return;
+    }
+
+    let n = Number(valor);
+
+    if (n < 0) {
+        document.getElementById("resultado").innerText =
+            "Não existe fatorial de número negativo";
+        return;
+    }
+
+    let resultado = 1;
+
+    for (let i = 2; i <= n; i++) {
+        resultado *= i;
+    }
+
+    document.getElementById("resultado").innerText =
+        "Resultado: " + resultado;
+}
+</script>
+
+</body>
+</html>

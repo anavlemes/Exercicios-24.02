@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Números Pares</title>
+<style>
+    body { background-color: #fdb4e0; }
+    h2 { color: rgb(141, 7, 94); }
+</style>
+</head>
+<body>
+
+<h2>Filtrar Números Pares</h2>
+
+<input type="text" id="numeros" placeholder="Digite números separados ,">
+<br><br>
+
+<button onclick="filtrarPares()">Filtrar</button>
+
+<p id="resultado"></p>
+
+<script>
+function filtrarPares() {
+
+    let entrada = document.getElementById("numeros").value;
+
+    if (entrada === "") {
+        alert("Digite os números!");
+        return;
+    }
+
+    let lista = entrada.split(",");
+    let pares = [];
+
+    for (let num of lista) {
+        let numero = Number(num);
+        if (numero % 2 === 0) {
+            pares.push(numero);
+        }
+    }
+
+    document.getElementById("resultado").innerText =
+        "Pares: " + pares.join(", ");
+}
+</script>
+
+</body>
+</html>

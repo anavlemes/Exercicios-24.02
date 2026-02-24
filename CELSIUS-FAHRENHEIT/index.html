@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Conversor de Temperatura</title>
+<style>
+    body { background-color: #fdede4; }
+    h2 { color: rgb(102, 77, 51); }
+</style>
+</head>
+<body>
+
+<h2>Conversor de Temperatura</h2>
+
+<input type="number" id="temperatura" placeholder="Digite a temperatura">
+<br><br>
+
+<select id="tipo">
+    <option value="cToF">Celsius → Fahrenheit</option>
+    <option value="fToC">Fahrenheit → Celsius</option>
+</select>
+<br><br>
+
+<button onclick="converter()">Converter</button>
+
+<p id="resultado"></p>
+
+<script>
+function converter() {
+
+    let valor = document.getElementById("temperatura").value;
+    let tipo = document.getElementById("tipo").value;
+
+    if (valor === "") {
+        alert("Digite uma temperatura!");
+        return;
+    }
+
+    let temp = Number(valor);
+    let resultado;
+
+    if (tipo === "cToF") {
+        resultado = (temp * 9/5) + 32;
+    } else {
+        resultado = (temp - 32) * 5/9;
+    }
+
+    document.getElementById("resultado").innerText =
+        "Resultado: " + resultado.toFixed(2);
+}
+</script>
+
+</body>
+</html>

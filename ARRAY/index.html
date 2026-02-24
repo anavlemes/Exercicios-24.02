@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Média</title>
+<style>
+    body { background-color: #e4fde7; }
+    h2 { color: rgb(51, 102, 53); }
+</style>
+</head>
+<body>
+
+<h2>Calcular Média</h2>
+
+<input type="text" id="numeros" placeholder="Digite números separados por vírgula">
+<br><br>
+
+<button onclick="calcularMedia()">Calcular Média</button>
+
+<p id="resultado"></p>
+
+<script>
+function calcularMedia() {
+
+    let entrada = document.getElementById("numeros").value;
+
+    if (entrada === "") {
+        alert("Digite os números!");
+        return;
+    }
+
+    let lista = entrada.split(",");
+    let soma = 0;
+
+    for (let num of lista) {
+        soma += Number(num);
+    }
+
+    let media = soma / lista.length;
+
+    document.getElementById("resultado").innerText =
+        "Média: " + media;
+}
+</script>
+
+</body>
+</html>
